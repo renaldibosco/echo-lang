@@ -37,7 +37,7 @@ The full rules are in [docs/LANGUAGE.md](docs/LANGUAGE.md). Coming from Echo 1? 
 
 | Part | What it does |
 |---|---|
-| `python/echo` | The language: lexer, parser, interpreter, checker, formatter, upgrader, REPL, command line |
+| `python/echo` | The language: lexer, parser, **bytecode compiler + VM**, tree-walking interpreter, checker, formatter, upgrader, REPL, command line |
 | Biology | DNA/RNA/protein, ORFs, translation, Tm (nearest-neighbour, matches Biopython), primer design and checks, PCR programs, restriction enzymes and digests, alignment, protein mass / pI / GRAVY, FASTA, virtual gels, lab maths |
 | Logic gates | `and or not xor nand nor xnor` as operators, truth tables, half/full adders, binary maths, bit tools |
 | Cyber | hashes, Base64/hex, Caesar/Vigenère/XOR ciphers, password strength, entropy |
@@ -56,6 +56,7 @@ pip install -e .
 echolang                         # interactive mode
 echolang examples                # list examples
 echolang run echo/examples/bio.echo
+echolang bytecode echo/examples/bio.echo   # see the instructions the VM runs
 echolang check my.echo           # errors and warnings, without running
 echolang fmt my.echo             # tidy the layout
 echolang upgrade old.echo -w     # Echo 1 -> Echo 2
@@ -78,3 +79,4 @@ Install the APK from the `apk` branch or Releases. Every push to `main` runs the
 - Every example passes `echolang check` and `echolang fmt --check`
 - Tm matches Biopython `Tm_NN` exactly on 802 primers from GFP; protein mass and pI match `ProtParam`
 - Converted Java and Python print exactly the same output as Echo for the examples
+- The bytecode VM and the tree-walking interpreter give the same output and errors on every example and test

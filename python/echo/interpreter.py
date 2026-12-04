@@ -63,7 +63,7 @@ def error_record(e):
 
 
 class Interpreter:
-    def __init__(self, output=None, input_fn=None, should_stop=None, max_depth=400, base_dir=None):
+    def __init__(self, output=None, input_fn=None, should_stop=None, max_depth=400, base_dir=None, engine="vm"):
         from . import stdlib
         self.output = output or (lambda text: print(text))
         self.input_fn = input_fn or (lambda prompt: input(prompt))
@@ -76,13 +76,20 @@ class Interpreter:
         self.globals = Scope()
         self.record_types = {}
         self.loaded_files = {}
+        self.vm = None
+        if engine == "vm":                 # bytecode VM (vm.py); "tree" walks the syntax tree instead
+            from .vm import VM
+            self.vm = VM(self)
 
     # ---- entry points ----
     def run(self, source, filename=None):
         tree = parse(source)
         if filename:
             self.base_dir = os.path.dirname(os.path.abspath(filename))
-        self.exec_block(tree.body, self.globals)
+        if self.vm is not None:
+            self.vm.run_body(tree.body, self.globals, in_function=False)
+        else:
+            self.exec_block(tree.body, self.globals)
         return self.globals
 
     def say(self, *values):
@@ -463,9 +470,9 @@ class Interpreter:
         return result if isinstance(a, bool) else (1 if result else 0)
 
     def ev_Compare(self, n, scope):
-        a = self.eval(n.left, scope)
-        b = self.eval(n.right, scope)
-        op = n.op
+        return self.compare(n.op, self.eval(n.left, scope), self.eval(n.right, scope), n.line)
+
+    def compare(self, op, a, b, line):
         if op == "==":
             return a == b and (isinstance(a, bool) == isinstance(b, bool))
         if op == "!=":
@@ -474,17 +481,17 @@ class Interpreter:
             if isinstance(b, str):
                 if not isinstance(a, str):
                     raise self.type_error("To look inside text, the left side must be text, not %s." % type_name(a),
-                                          n.line)
+                                          line)
                 r = a in b
             elif isinstance(b, list):
                 r = a in b
             elif isinstance(b, dict):
                 r = a in b and a != "_type"
             else:
-                raise self.type_error("Can't look inside %s." % type_name(b), n.line)
+                raise self.type_error("Can't look inside %s." % type_name(b), line)
             return r if op == "in" else not r
         if not ((_isnum(a) and _isnum(b)) or (isinstance(a, str) and isinstance(b, str))):
-            raise self.type_error("Can't compare %s with %s using %s." % (type_name(a), type_name(b), op), n.line)
+            raise self.type_error("Can't compare %s with %s using %s." % (type_name(a), type_name(b), op), line)
         return {"<": a < b, ">": a > b, "<=": a <= b, ">=": a >= b}[op]
 
     def ev_BinOp(self, n, scope):
@@ -540,18 +547,19 @@ class Interpreter:
         return key
 
     def ev_Index(self, n, scope):
-        obj = self.eval(n.obj, scope)
-        key = self.eval(n.index, scope)
+        return self.get_index(self.eval(n.obj, scope), self.eval(n.index, scope), n.line)
+
+    def get_index(self, obj, key, line):
         if isinstance(obj, (list, str, tuple)):
-            return obj[self.list_index(obj, key, n.line)]
+            return obj[self.list_index(obj, key, line)]
         if isinstance(obj, dict):
             if key not in obj or key == "_type":
                 keys = ", ".join(show(k) for k in list(obj)[:8] if k != "_type")
-                raise self.error("The map has no key %s." % show(key, True), n.line,
+                raise self.error("The map has no key %s." % show(key, True), line,
                                  "Keys are: %s. Use get(map, key, default) for keys that may be missing." % keys,
                                  code="E403")
             return obj[key]
-        raise self.type_error("Can't take an item from %s." % type_name(obj), n.line)
+        raise self.type_error("Can't take an item from %s." % type_name(obj), line)
 
     def ev_Slice(self, n, scope):
         obj = self.eval(n.obj, scope)
@@ -565,28 +573,30 @@ class Interpreter:
         return obj[None if a is None else int(a):None if b is None else int(b)]
 
     def ev_Attr(self, n, scope):
-        obj = self.eval(n.obj, scope)
+        return self.get_attr(self.eval(n.obj, scope), n.name, n.line)
+
+    def get_attr(self, obj, name, line):
         if isinstance(obj, Module):
-            if n.name in obj.members:
-                return obj.members[n.name]
-            close = difflib.get_close_matches(n.name, list(obj.members), n=1, cutoff=0.6)
+            if name in obj.members:
+                return obj.members[name]
+            close = difflib.get_close_matches(name, list(obj.members), n=1, cutoff=0.6)
             hint = "Did you mean %s.%s?" % (obj.name, close[0]) if close else 'See help("%s").' % obj.name
-            raise self.error("Module %s has no '%s'." % (obj.name, n.name), n.line, hint, code="E202")
+            raise self.error("Module %s has no '%s'." % (obj.name, name), line, hint, code="E202")
         if isinstance(obj, dict):
-            if n.name in obj and n.name != "_type":
-                return obj[n.name]
+            if name in obj and name != "_type":
+                return obj[name]
             fields = [k for k in obj if k != "_type"]
-            close = difflib.get_close_matches(n.name, [str(f) for f in fields], n=1, cutoff=0.6)
+            close = difflib.get_close_matches(name, [str(f) for f in fields], n=1, cutoff=0.6)
             hint = "Did you mean '%s'?" % close[0] if close else "Fields: " + ", ".join(str(f) for f in fields[:10])
-            raise self.error("%s has no field '%s'." % ("This map" if "_type" not in obj else obj["_type"], n.name),
-                             n.line, hint, code="E202")
+            raise self.error("%s has no field '%s'." % ("This map" if "_type" not in obj else obj["_type"], name),
+                             line, hint, code="E202")
         from .modules import QUALNAME
         hint = None
         for internal, qual in QUALNAME.items():
-            if qual.endswith("." + n.name) or qual == n.name:
+            if qual.endswith("." + name) or qual == name:
                 hint = "Echo 2 has no method calls on values. Write: %s(value)" % qual
                 break
-        raise self.error("%s has no field '%s'." % (type_name(obj).capitalize(), n.name), n.line, hint, code="E202")
+        raise self.error("%s has no field '%s'." % (type_name(obj).capitalize(), name), line, hint, code="E202")
 
     def ev_Call(self, n, scope):
         f = self.eval(n.func, scope)
@@ -672,6 +682,8 @@ class Interpreter:
         try:
             if f.is_lambda:
                 result = self.eval(f.body, local)
+            elif self.vm is not None:
+                result = self.vm.run_body(f.body, local)
             else:
                 self.exec_block(f.body, local)
                 result = None
@@ -692,9 +704,9 @@ class _Spec:
 _INTEGER = _Spec("integer")
 
 
-def run_source(source, output=None, input_fn=None, should_stop=None, filename=None):
-    """Run Echo code. Returns (ok, error_text)."""
-    interp = Interpreter(output=output, input_fn=input_fn, should_stop=should_stop)
+def run_source(source, output=None, input_fn=None, should_stop=None, filename=None, engine="vm"):
+    """Run Echo code. Returns (ok, error_text). engine: "vm" (bytecode, default) or "tree"."""
+    interp = Interpreter(output=output, input_fn=input_fn, should_stop=should_stop, engine=engine)
     try:
         interp.run(source, filename)
         return True, None

@@ -305,7 +305,9 @@ Warnings, reported only by `echolang check`:
 ## 8. Tools
 
 ```
-echolang FILE.echo                 run
+echolang FILE.echo                 run (on the bytecode VM)
+echolang run --tree FILE.echo      run on the tree-walking interpreter
+echolang bytecode FILE.echo        show the bytecode instructions the VM runs
 echolang check FILE.echo           find errors and warnings without running (exit code 1 on errors)
 echolang fmt FILE.echo             rewrite in the standard layout   (--check: only report)
 echolang upgrade FILE.echo -w      convert Echo 1 code to Echo 2
@@ -314,6 +316,14 @@ echolang java FILE.echo -o F.java  convert to Java (needs echo/EchoRuntime.java:
 echolang python FILE.echo -o f.py  convert to Python (needs this package installed)
 echolang help bio                  list a module
 ```
+
+**Two engines.** Programs run on a **bytecode VM** (`echo/vm.py`): the syntax tree is compiled into a flat
+list of small instructions (`CONST`, `LOAD`, `BIN`, `CALL`, `JUMP_IF_NOT`, ...) that one loop runs with a
+value stack, the way Python and Java work. It is about 1.6x faster than the tree-walking interpreter
+(`echo/interpreter.py`). Both engines give the same output, the same errors and the same error codes;
+rare statements (`record`, `use`, `global`, `ask`, `add`, `fail`, typed `set`) and a few expressions
+(`and`/`or`/`xor`, `not`, `fn`, slices) are handed from the VM to the tree-walker. The interactive mode
+uses the tree-walker.
 
 The **checker** reports unknown names and members, wrong numbers of values, unknown settings, unknown
 types, and type mismatches it can prove from the code (literals, typed variables, typed function results).

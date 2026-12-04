@@ -1,5 +1,5 @@
 """Echo: an English-like programming language for biology, logic, cyber and AI."""
-__version__ = "2.0.0"
+__version__ = "2.1.0"
 
 from .errors import EchoError  # noqa: E402
 from .interpreter import Interpreter, run_source  # noqa: E402
