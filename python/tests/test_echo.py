@@ -418,3 +418,52 @@ def test_cli(tmp_path):
     assert r.returncode == 1 and "E201" in r.stdout
     r = subprocess.run(cli + ["explain", "E303"], capture_output=True, text=True, cwd=cwd)
     assert "true/false" in r.stdout
+
+
+# ---------------- bytecode VM ----------------
+VM_PROGRAMS = [
+    "set t to 0\nfor i from 1 to 10\n    if i == 3 then\n        continue\n    end\n    if i == 8 then\n"
+    "        break\n    end\n    set t to t + i\nend\nsay t",
+    "set n to 0\nwhile n < 5\n    set n to n + 1\n    try\n        if n == 4 then\n            break\n        end\n"
+    "        say n\n    catch p\n        say p.code\n    end\nend\nsay 1 / 0",
+    "define fib(n: integer) -> integer\n    if n < 2 then\n        return n\n    end\n"
+    "    return fib(n - 1) + fib(n - 2)\nend\nsay fib(12), 7 / 2, 6 / 2, 7 % 3",
+    'set d to {"a": 1}\nfor each k, v in d\n    say k, v\nend\nsay d.b',
+    "if 5 then\n    say 1\nend",
+]
+
+
+@pytest.mark.parametrize("code", VM_PROGRAMS)
+def test_vm_matches_tree(code):
+    from echo.interpreter import run_source
+    results = []
+    for engine in ("tree", "vm"):
+        lines = []
+        ok, err = run_source(code, output=lines.append, engine=engine)
+        results.append((lines, ok, err))
+    assert results[0] == results[1]
+
+
+@pytest.mark.parametrize("name", EXAMPLES)
+def test_vm_examples_match_tree(name):
+    from echo.interpreter import run_source
+    with open(os.path.join(EX, name + ".echo"), encoding="utf-8") as f:
+        code = f.read()
+    if name == "cyber":
+        return  # makes a random password
+    results = []
+    for engine in ("tree", "vm"):
+        lines = []
+        results.append((run_source(code, output=lines.append, engine=engine), lines))
+    assert results[0] == results[1]
+
+
+def test_bytecode_listing():
+    import io
+    from echo.parser import parse
+    from echo.vm import disassemble
+    buf = io.StringIO()
+    disassemble(parse("set x to 2 + 3\nsay x").body, buf)
+    text = buf.getvalue()
+    for word in ("CONST", "BIN", "STORE", "LOAD", "SAY"):
+        assert word in text

@@ -11,6 +11,8 @@ USAGE = """Echo %s - an English-like programming language for biology
 Usage:
   echolang FILE.echo                 run a program (same as: echolang run FILE.echo)
   echolang                           interactive mode (type 'exit' to leave)
+  echolang run --tree FILE.echo      run on the tree-walking interpreter instead of the bytecode VM
+  echolang bytecode FILE.echo        show the bytecode instructions the VM runs
   echolang check FILE.echo...        find mistakes without running (errors and warnings)
   echolang fmt FILE.echo...          rewrite files in the standard layout (--check: only report)
   echolang upgrade FILE.echo...      convert Echo 1 code to Echo 2 (-w: overwrite the files)
@@ -210,8 +212,17 @@ def main(argv=None):
             return cmd_upgrade(rest)
         if cmd in ("java", "python"):
             return convert(cmd, rest)
+        if cmd == "bytecode":
+            from .parser import parse
+            from .vm import disassemble
+            source, path = read(rest[0])
+            disassemble(parse(source).body, sys.stdout)
+            return 0
+        engine = "vm"
         if cmd == "run":
             argv = rest
+        if argv and argv[0] == "--tree":
+            engine, argv = "tree", argv[1:]
         source, path = read(argv[0])
     except EchoError as e:
         print(e, file=sys.stderr)
@@ -219,7 +230,7 @@ def main(argv=None):
     except OSError as e:
         print("Can't open the file:", e, file=sys.stderr)
         return 1
-    ok, err = run_source(source, filename=path)
+    ok, err = run_source(source, filename=path, engine=engine)
     if not ok:
         print(err, file=sys.stderr)
         return 1
