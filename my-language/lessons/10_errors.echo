@@ -1,0 +1,38 @@
+# LESSON 10 - WHEN THINGS GO WRONG
+# try ... on error as e ... end    keeps your program alive
+# fail "message"                   makes your own error
+
+try
+  show 10 / 0
+on error as e
+  show "Caught:", e
+end
+
+define safe_divide(a, b)
+  when b is 0
+    fail "Cannot divide by zero"
+  end
+  give a / b
+end
+
+try
+  show safe_divide(10, 2)
+  show safe_divide(10, 0)
+  show "this line is skipped"
+on error as e
+  show "Problem:", e
+end
+
+# Typical use: the user types something that is not a number
+try
+  let n be number("abc")
+  show n
+on error
+  show "That was not a number."
+end
+
+# expect(...) stops with a message if something you believed is false
+expect(1 + 1 is 2, "maths is broken")
+show "all good"
+
+# EXERCISE: ask for a number inside try and show a friendly message if it fails.

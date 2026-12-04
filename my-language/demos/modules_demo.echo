@@ -1,0 +1,4 @@
+use "modules/mathtools.echo"
+show mathtools.square(12), mathtools.average([2, 4, 9])
+use "modules/mathtools.echo" as m
+show m.pi_ish

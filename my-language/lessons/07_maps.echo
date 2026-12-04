@@ -1,0 +1,28 @@
+# LESSON 7 - MAPS (labelled boxes, like a contact card)
+
+let person be {name: "Reno", city: "Chennai", age: 19}
+show person.name
+show person["city"]
+
+set person.age to 20
+set person.hobby to "coding"
+show person
+
+show keys(person)
+show values(person)
+show has(person, "city"), has(person, "phone")
+
+for each key, value in person
+  show key, "->", value
+end
+
+remove "hobby" from person
+show person
+
+# A list of maps = a little table
+let students be [{name: "Asha", mark: 88}, {name: "Ravi", mark: 67}]
+for each s in students
+  show s.name, "scored", s.mark
+end
+
+# EXERCISE: make a map for your best friend and show every field.

@@ -1,0 +1,13 @@
+write_file("demo_notes.txt", "first line\n")
+append_file("demo_notes.txt", "second line\n")
+show read_file("demo_notes.txt")
+show file_exists("demo_notes.txt")
+
+let data be {name: "Echo", version: 1, tags: ["fast", "easy"]}
+write_file("demo_data.json", to_json(data, yes))
+let back be from_json(read_file("demo_data.json"))
+show back.tags[0], back.version
+
+delete_file("demo_notes.txt")
+delete_file("demo_data.json")
+show file_exists("demo_notes.txt")

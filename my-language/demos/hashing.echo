@@ -1,0 +1,14 @@
+note Hashing: a one-way fingerprint of data.
+show sha256("hello")
+show sha256("hello!")   # one tiny change, totally different hash
+show md5("hello"), "(md5 is broken - never use it for passwords)"
+show base64_encode("secret"), base64_decode(base64_encode("secret"))
+show "base64 is encoding, NOT encryption"
+show hmac_sha256("key", "message")
+show "A random token:", length(token(16)) is more than 10
+
+note Compare against a published checksum to check a download is not tampered with
+let published be sha256("hello")
+when sha256("hello") is published
+  show "checksum matches"
+end

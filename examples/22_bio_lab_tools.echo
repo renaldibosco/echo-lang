@@ -1,0 +1,29 @@
+note Echo Bio 3: lab tools - restriction enzymes, palindromes, primers
+let plasmid be dna("TTGAATTCAAGGATCCTTAGCGGCCGCATAAGCTTGCGAATTCCA")
+
+for each name in ["EcoRI", "BamHI", "HindIII", "NotI", "XhoI"]
+  let sites be cut_sites(plasmid, name)
+  when length(sites) is 0
+    show name, "does not cut"
+  otherwise
+    show name, "cuts at", sites
+  end
+end
+
+note Most restriction sites are palindromes: they read the same on both strands
+for each name, site in enzymes()
+  when not is_palindrome(site)
+    show name, "is not a palindrome!"
+  end
+end
+show "GAATTC palindrome?", is_palindrome("GAATTC"), "  GAATTA?", is_palindrome("GAATTA")
+
+note Primers: check melting temperature and GC before ordering
+let primers be {forward: "ATGGCTAGCAAGGAGGAA", reverse: "TTAGGATCCTCAGTTGTA"}
+for each label, p in primers
+  show label, p, "Tm:", melting_temp(p), "C   GC:", gc_content(p), "%"
+end
+
+note Find a motif, allowing 1 mismatch
+show "TTAG near-matches at:", find_motif(plasmid, "TTAG", 1)
+show "bases 3 to 8:", region(plasmid, 3, 8)

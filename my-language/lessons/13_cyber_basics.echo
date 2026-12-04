@@ -1,0 +1,38 @@
+# LESSON 13 - CYBER BASICS (defensive learning)
+# Only test things you own or have written permission to test.
+
+# 1. Hashing = a one-way fingerprint
+show sha256("hello")
+show sha256("hello!")          # one tiny change, completely different
+show "md5 is broken - never use it for passwords:", md5("hello")
+
+# 2. Checking a download wasn't changed
+let published be sha256("hello")
+when sha256("hello") is published
+  show "checksum matches"
+end
+
+# 3. Base64 is ENCODING, not secrecy
+let coded be base64_encode("secret")
+show coded, "->", base64_decode(coded)
+
+# 4. Random tokens and password strength
+show "token length:", length(token(16))
+for each pw in ["password", "Reno2026", "c0rrect-Horse-battery-Staple!"]
+  let r be password_strength(pw)
+  show pw, "->", r.rating, "(score {r.score}/5)"
+end
+
+# 5. Spotting an attack in a log
+let log be "Failed password for root from 203.0.113.5\nFailed password for admin from 203.0.113.5\nFailed password for test from 203.0.113.5\nAccepted password for reno from 192.168.1.20"
+let count be 0
+for each line in lines(log)
+  when line contains "Failed"
+    set count to count + 1
+  end
+end
+when count is at least 3
+  show "ALERT: {count} failed logins - possible brute force"
+end
+
+# EXERCISE: hash your own name with sha256 and compare it to the hash of your name in capitals.

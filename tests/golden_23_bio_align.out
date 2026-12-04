@@ -1,0 +1,9 @@
+differences: 1
+ATGGTGCACCTGACTCCTGAGGAGAAG
+||||||||||||||||||| |||||||
+ATGGTGCACCTGACTCCTGTGGAGAAG
+identity: 96.3 %   score: 25
+protein change: MVHLTPEEK -> MVHLTPVEK
+GATTACAGATTACA
+||||||  ||||||
+GATTAC--ATTACA

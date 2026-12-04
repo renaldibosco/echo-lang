@@ -1,0 +1,14 @@
+# MY WORDS - give Echo your own words.   Write:   new_word = old_word
+# Single words only. Both the new and the old word work afterwards.
+# Save the file, run your program again - no other change needed.
+
+ciao = exit          # ciao() now stops the program, and typing ciao at echo> leaves Echo
+
+# More ideas (remove the # to turn one on):
+# print = show
+# if = when
+# else = otherwise
+# loop = repeat
+# func = define
+# return = give
+# input = ask

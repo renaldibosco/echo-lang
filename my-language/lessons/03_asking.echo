@@ -1,0 +1,13 @@
+# LESSON 3 - ASKING THE USER
+# ask "question" into box     (the answer is always TEXT)
+# number(...) turns text into a number so you can do maths
+
+ask "What is your name? " into name
+show "Nice to meet you, {name}!"
+
+ask "Type a number: " into text_value
+let n be number(text_value)
+show n, "times 2 is", n * 2
+show n, "squared is", n ^ 2
+
+# EXERCISE: ask for two numbers and show their sum, difference and product.

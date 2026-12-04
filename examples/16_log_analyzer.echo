@@ -1,0 +1,26 @@
+note Blue-team practice: find brute-force attempts in a log
+let log be "Failed password for root from 203.0.113.5
+Failed password for admin from 203.0.113.5
+Accepted password for reno from 192.168.1.20
+Failed password for root from 203.0.113.5
+Failed password for test from 198.51.100.9"
+
+let counts be {}
+for each line in lines(log)
+  when line contains "Failed"
+    let ip be last(split(line))
+    when ip in counts
+      set counts[ip] to counts[ip] + 1
+    otherwise
+      set counts[ip] to 1
+    end
+  end
+end
+
+for each ip, n in counts
+  when n is at least 3
+    show "ALERT:", ip, "had", n, "failed logins"
+  otherwise
+    show "ok:", ip, n
+  end
+end

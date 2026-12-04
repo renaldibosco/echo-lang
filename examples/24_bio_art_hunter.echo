@@ -1,0 +1,60 @@
+note Echo Bio 5: ART HUNTER - find an RT gene and look for a repeat array upstream of it
+note Practice file first. For a real phage, replace the next line with:
+note     let file be fetch_genbank("MW218148.1", "you@example.com")    # jumbo phage SA1
+let file be "data/practice_phage.gb"
+
+let genome be read_genbank(file)
+show "Genome:", genome.id, "-", genome.description
+show "Length:", genome.length, "bp,", length(genome.genes), "genes"
+
+note 1. find the reverse transcriptase
+let rt be nothing
+for each g in genome.genes
+  when lower(g.product) contains "reverse transcriptase"
+    set rt to g
+  end
+end
+when rt is nothing
+  fail "No reverse transcriptase is annotated in this genome."
+end
+show "RT gene: {rt.start}..{rt.end} ({rt.strand} strand), {rt.length} aa"
+for each hit in find_pattern(rt.protein, "[YF].DD")
+  show "  catalytic motif", hit.match, "at aa", hit.position
+end
+
+note 2. the next gene could be its partner (ART partners: ~170, ~270 or ~600 aa)
+let partner be next_gene(genome.genes, rt)
+when partner is not nothing
+  show "Next gene: {partner.length} aa, {partner.product}"
+end
+
+note 3. scan the 3000 bases before the RT for an evenly spaced repeat array
+let window be 3000
+let before be upstream(genome.sequence, rt, window)
+let arr be find_array(before)
+when arr.copies is 0
+  show "No repeat array upstream."
+  exit()
+end
+show "Array: {arr.copies} copies of {arr.consensus}"
+show "Repeat-to-repeat distances:", arr.distances, "(ART: about 140-270)"
+
+note window positions -> genome positions
+define to_genome(pos)
+  when rt.strand is "+"
+    give max(1, rt.start - window) + pos - 1
+  end
+  give min(genome.length, rt.end + window) - pos + 1
+end
+for each i, pos in arr.positions
+  show "  copy", i + 1, "at genome position", to_genome(pos), arr.words[i]
+end
+
+note 4. could this be chance? compare with shuffled DNA
+let test be array_test(before, 20)
+show "Best in shuffled DNA:", test.best_random, "copies"
+when test.real
+  show "RESULT: real repeat array next to an RT - an ART-like system!"
+otherwise
+  show "RESULT: not convincing - shuffled DNA does as well."
+end

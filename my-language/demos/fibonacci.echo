@@ -1,0 +1,11 @@
+# DEMO - the Fibonacci numbers (each is the sum of the two before)
+let a be 0
+let b be 1
+let result be []
+repeat 15 times
+  add a to result
+  let next be a + b
+  set a to b
+  set b to next
+end
+show result

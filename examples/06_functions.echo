@@ -1,0 +1,46 @@
+define greet(name, greeting: "Hello")
+  give greeting + ", " + name + "!"
+end
+show greet("Reno")
+show greet("Pablo", "Welcome")
+
+define factorial(n)
+  when n is at most 1
+    give 1
+  end
+  give n * factorial(n - 1)
+end
+show factorial(10)
+
+define fib(n)
+  when n is less than 2
+    give n
+  end
+  give fib(n - 1) + fib(n - 2)
+end
+show map(fib, numbers(0, 10))
+
+define double(x)
+  give x * 2
+end
+define is_even(x)
+  give x % 2 is 0
+end
+show map(double, [1, 2, 3])
+show filter(is_even, numbers(10))
+define add(a, b)
+  give a + b
+end
+show reduce(add, numbers(5), 0)
+
+note closures: a function that remembers
+define make_counter()
+  let count be 0
+  define next()
+    set count to count + 1
+    give count
+  end
+  give next
+end
+let tick be make_counter()
+show tick(), tick(), tick()

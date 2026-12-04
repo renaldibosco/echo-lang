@@ -1,0 +1,27 @@
+try
+  show 10 / 0
+on error as e
+  show "caught:", e
+end
+
+try
+  let items be [1, 2, 3]
+  show items[10]
+on error as e
+  show "caught:", e
+end
+
+define withdraw(balance, amount)
+  when amount is more than balance
+    fail "not enough money"
+  end
+  give balance - amount
+end
+
+try
+  show withdraw(100, 30)
+  show withdraw(100, 300)
+on error as problem
+  show "Problem:", problem
+end
+show "still running"

@@ -1,0 +1,21 @@
+let secret be random(1, 20)
+let tries be 0
+show "I am thinking of a number from 1 to 20."
+let won be no
+while not won
+  ask "Your guess: " into answer
+  set tries to tries + 1
+  try
+    let guess be number(answer)
+    when guess is secret
+      show "Correct! You needed {tries} tries."
+      set won to yes
+    otherwise when guess is less than secret
+      show "Higher"
+    otherwise
+      show "Lower"
+    end
+  on error
+    show "Please type a number."
+  end
+end

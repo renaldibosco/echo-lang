@@ -1,0 +1,13 @@
+let s be "  Echo makes coding feel like English  "
+show trim(s)
+show upper(trim(s)), lower(trim(s))
+show split("a,b,c", ",")
+show join(["x", "y", "z"], "-")
+show replace("I like Python", "Python", "Echo")
+show starts_with("hello", "he"), ends_with("hello", "lo")
+show find("hello", "ll"), find("hello", "z")
+show length("hello"), reverse("hello"), "ab" * 3
+show "sum is {2 + 3} and name is {upper("echo")}"
+show "braces: \{ \}"
+show matches("call 98765 or 12345", "\\d+")
+show lines("one\ntwo")

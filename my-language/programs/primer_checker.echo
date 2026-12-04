@@ -1,0 +1,143 @@
+# PRIMER CHECKER - checks PCR primers the way a lab tool does.
+# Reads data/primers.fasta, checks every primer, pairs Fwd/Rev primers,
+# finds the PCR product on data/template.fasta, and saves primer_results.csv
+
+blueprint Primer(name, sequence)
+  let problems be []
+
+  define tm()
+    give melting_temp(me.sequence)
+  end
+
+  define gc()
+    give round(gc_content(me.sequence), 1)
+  end
+
+  define check()
+    set me.problems to []
+    let s be me.sequence
+    let n be length(s)
+    when n is less than 18 or n is more than 25
+      add "length {n} bases (best 18-25)" to me.problems
+    end
+    when me.gc() is less than 40 or me.gc() is more than 60
+      add "GC {me.gc()}% (best 40-60%)" to me.problems
+    end
+    when me.tm() is less than 52 or me.tm() is more than 65
+      add "Tm {me.tm()} C (best 52-65 C)" to me.problems
+    end
+    let last2 be slice(s, n - 2)
+    unless last2 contains "G" or last2 contains "C"
+      add "no G/C clamp at the 3' end" to me.problems
+    end
+    let strong be 0
+    for each base in slice(s, n - 5)
+      when base is "G" or base is "C"
+        increase strong
+      end
+    end
+    when strong is more than 3
+      add "3' end too sticky ({strong} G/C in the last 5)" to me.problems
+    end
+    for each base in ["A", "C", "G", "T"]
+      when s contains base * 4
+        add "run of {base * 4}" to me.problems
+      end
+    end
+    when s contains reverse_complement(slice(s, n - 4))
+      add "3' end can bind to itself (self-dimer / hairpin risk)" to me.problems
+    end
+    give length(me.problems) is 0
+  end
+
+  define report()
+    let verdict be "PASS"
+    unless me.check()
+      set verdict to "CHECK"
+    end
+    show "{me.name}  {me.sequence}"
+    show "   {length(me.sequence)} bases | GC {me.gc()}% | Tm {me.tm()} C  ->  {verdict}"
+    for each p in me.problems
+      show "     - {p}"
+    end
+  end
+end
+
+define check_pair(fwd, rev, template)
+  show ""
+  show "PAIR  {fwd.name} + {rev.name}"
+  let ok be yes
+  let diff be abs(fwd.tm() - rev.tm())
+  when diff is more than 5
+    show "   - Tm difference {round(diff, 1)} C (best 5 C or less)"
+    set ok to no
+  end
+  when rev.sequence contains reverse_complement(slice(fwd.sequence, -4)) or fwd.sequence contains reverse_complement(slice(rev.sequence, -4))
+    show "   - 3' ends can stick together (primer-dimer risk)"
+    set ok to no
+  end
+  when template is not nothing
+    let f_at be find_motif(template, fwd.sequence)
+    let r_at be find_motif(template, reverse_complement(rev.sequence))
+    when length(f_at) is 0
+      show "   - {fwd.name} does not bind the template"
+      set ok to no
+    otherwise when length(r_at) is 0
+      show "   - {rev.name} does not bind the template"
+      set ok to no
+    otherwise
+      let size be r_at[0] + length(rev.sequence) - f_at[0]
+      show "   PCR product: {size} bp (from base {f_at[0]} to {r_at[0] + length(rev.sequence) - 1})"
+    end
+  end
+  when ok
+    show "   pair looks GOOD"
+  end
+end
+
+# ---- main program ------------------------------------------------------
+show "PRIMER CHECKER  (Echo)"
+show "Type a primer sequence to check it, or just press Enter to check data/primers.fasta"
+ask "primer> " into typed
+set typed to upper(trim(typed))
+
+when length(typed) is more than 0
+  let p be Primer("your primer", typed)
+  p.report()
+otherwise
+  let primers be []
+  for each record in read_fasta("data/primers.fasta")
+    add Primer(record.name, record.sequence) to primers
+  end
+  show "Checking {length(primers)} primers"
+  show ""
+  for each p in primers
+    p.report()
+  end
+
+  let template be nothing
+  when file_exists("data/template.fasta")
+    set template to read_fasta("data/template.fasta")[0].sequence
+  end
+  for each f in primers
+    when starts_with(f.name, "Fwd")
+      for each r in primers
+        when starts_with(r.name, "Rev")
+          check_pair(f, r, template)
+        end
+      end
+    end
+  end
+
+  let csv be "name,sequence,length,gc_percent,tm_c,result,problems\n"
+  for each p in primers
+    let result be "PASS"
+    unless p.check()
+      set result to "CHECK"
+    end
+    set csv to csv + "{p.name},{p.sequence},{length(p.sequence)},{p.gc()},{p.tm()},{result},{join(p.problems, "; ")}\n"
+  end
+  write_file("primer_results.csv", csv)
+  show ""
+  show "Saved primer_results.csv (opens in Excel)"
+end

@@ -1,0 +1,24 @@
+note Echo Bio 1: DNA basics - the central dogma in code
+let gene be dna("atg gcc att gta atg ggc cgc tga")    # dna() cleans spaces and makes capitals
+show "DNA:          ", gene
+show "length:       ", length(gene), "bases"
+show "GC content:   ", gc_content(gene), "%"
+show "base counts:  ", base_counts(gene)
+show "complement:   ", complement(gene)
+show "rev. compl.:  ", reverse_complement(gene)
+
+note DNA -> RNA -> protein
+let message be transcribe(gene)
+show "mRNA:         ", message
+show "codons:       ", codons(gene)
+show "protein:      ", translate(message)
+show "until stop:   ", translate(gene, 1, yes)
+
+note Reverse transcriptase does RNA -> DNA (that is what the RT in ART does)
+show "back to DNA:  ", reverse_transcribe(message)
+show "same as start?", reverse_transcribe(message) is gene
+
+note Check your own sequences
+for each s in ["ACGTTGCA", "HELLO"]
+  show s, "is DNA?", is_dna(s)
+end

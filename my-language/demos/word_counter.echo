@@ -1,0 +1,13 @@
+# DEMO - count how often each word appears
+let text be "the cat and the dog and the bird"
+let counts be {}
+for each w in split(text, " ")
+  when w in counts
+    set counts[w] to counts[w] + 1
+  otherwise
+    set counts[w] to 1
+  end
+end
+for each w, n in counts
+  show w, n
+end

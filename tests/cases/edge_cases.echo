@@ -1,0 +1,76 @@
+show 2 + 3 * 4, (2 + 3) * 4, 10 / 4, 10 / 5, 7 % 3, 2 ^ 3 ^ 2, -2 ^ 2
+show 1 is yes, yes is yes, "1" is 1, [1, 2] is [1, 2], nothing is nothing
+show 0.1 + 0.2, 1 / 3
+show "a" + 1 + 2, 1 + 2 + "a"
+show "ab" * 0, [1] * 3
+show not yes, not 0, "" or "default", 5 and 6
+show 3 is more than 2, 3 is less than 2, "a" is less than "b", 5 is at least 5, 5 is at most 4
+show [1, 2, 3] contains 2, "hello" contains "ell", {a: 1} contains "a"
+define outer()
+  let x be "local"
+  define inner()
+    give x
+  end
+  give inner()
+end
+let x be "global"
+show outer(), x
+define bump()
+  set x to x + "!"
+end
+bump()
+show x
+define depth(n)
+  when n is 0
+    give 0
+  end
+  give 1 + depth(n - 1)
+end
+show depth(1000)
+try
+  depth(100000)
+on error as e
+  show e
+end
+define add(a, b)
+  give a + b
+end
+show add(2, 3)
+let items be []
+add 1 to items
+add [2] to items
+show items
+let m be {"k": 1, 2: "two"}
+show m[2], m["k"]
+try
+  show scoree
+on error as e
+  show e
+end
+let score be 5
+try
+  show scoree
+on error as e
+  show e
+end
+try
+  show 1 + [1]
+on error as e
+  show e
+end
+try
+  show "a" is less than 1
+on error as e
+  show e
+end
+try
+  add(1)
+on error as e
+  show e
+end
+try
+  show length(1, 2)
+on error as e
+  show e
+end
+show type(add), type(length), type(1), type(nothing), type(yes), type("x"), type([]), type({})

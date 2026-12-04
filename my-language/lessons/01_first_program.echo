@@ -1,0 +1,11 @@
+# LESSON 1 - YOUR FIRST PROGRAM
+# A line that starts with # is a note for you. Echo ignores it.
+# "show" writes something on the screen.
+
+show "Hello, world!"
+show "My name is Echo"
+show 2 + 3
+show "2 + 3 =", 2 + 3
+
+# TRY IT:   change the words inside the quotes " " and run it again.
+# EXERCISE: make it show your own name and your age.

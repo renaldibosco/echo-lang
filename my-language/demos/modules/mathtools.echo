@@ -1,0 +1,7 @@
+define square(x)
+  give x * x
+end
+define average(items)
+  give sum(items) / length(items)
+end
+let pi_ish be 3.14159

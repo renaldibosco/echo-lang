@@ -1,0 +1,133 @@
+{
+  "show": {
+    "prefix": "show",
+    "body": [
+      "show ${1:value}"
+    ],
+    "description": "Print something"
+  },
+  "let": {
+    "prefix": "let",
+    "body": [
+      "let ${1:name} be ${2:value}"
+    ],
+    "description": "Create a variable"
+  },
+  "when": {
+    "prefix": "when",
+    "body": [
+      "when ${1:condition}",
+      "  $0",
+      "end"
+    ],
+    "description": "If"
+  },
+  "whenelse": {
+    "prefix": "whenelse",
+    "body": [
+      "when ${1:condition}",
+      "  $2",
+      "otherwise",
+      "  $0",
+      "end"
+    ],
+    "description": "If / else"
+  },
+  "repeat": {
+    "prefix": "repeat",
+    "body": [
+      "repeat ${1:3} times",
+      "  $0",
+      "end"
+    ],
+    "description": "Repeat N times"
+  },
+  "while": {
+    "prefix": "while",
+    "body": [
+      "while ${1:condition}",
+      "  $0",
+      "end"
+    ],
+    "description": "While loop"
+  },
+  "foreach": {
+    "prefix": "foreach",
+    "body": [
+      "for each ${1:item} in ${2:list}",
+      "  $0",
+      "end"
+    ],
+    "description": "Loop over a list"
+  },
+  "count": {
+    "prefix": "count",
+    "body": [
+      "for each ${1:i} from ${2:1} to ${3:10}",
+      "  $0",
+      "end"
+    ],
+    "description": "Counting loop"
+  },
+  "define": {
+    "prefix": "define",
+    "body": [
+      "define ${1:name}(${2:params})",
+      "  $0",
+      "  give ${3:result}",
+      "end"
+    ],
+    "description": "Function"
+  },
+  "try": {
+    "prefix": "try",
+    "body": [
+      "try",
+      "  $1",
+      "on error as ${2:e}",
+      "  $0",
+      "end"
+    ],
+    "description": "Handle errors"
+  },
+  "ask": {
+    "prefix": "ask",
+    "body": [
+      "ask \"${1:Question? }\" into ${2:answer}"
+    ],
+    "description": "Read input"
+  },
+  "use": {
+    "prefix": "use",
+    "body": [
+      "use \"${1:file}.echo\""
+    ],
+    "description": "Import a module"
+  },
+  "dna": {
+    "prefix": "dna",
+    "body": [
+      "let ${1:gene} be dna(\"${2:ATG}\")"
+    ],
+    "description": "Make a DNA sequence"
+  },
+  "genome": {
+    "prefix": "genome",
+    "body": [
+      "let genome be read_genbank(\"${1:file.gb}\")",
+      "for each g in genome.genes",
+      "  show g.start, g.end, g.strand, g.product",
+      "end"
+    ],
+    "description": "Read a GenBank genome and list its genes"
+  },
+  "genes": {
+    "prefix": "orfs",
+    "body": [
+      "for each g in orfs(${1:seq}, ${2:100})",
+      "  show \"{g.strand} {g.start}..{g.end} {g.length} aa\"",
+      "end"
+    ],
+    "description": "Find open reading frames"
+  }
+}

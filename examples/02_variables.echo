@@ -1,0 +1,12 @@
+let name be "Reno"
+let age be 19
+let height be 5.9
+let student be yes
+let nothing_yet be nothing
+
+show name, age, height, student, nothing_yet
+show type(name), type(age), type(student), type(nothing_yet)
+
+set age to age + 1
+show "Next year I will be {age}"
+show "Text and numbers join: " + age

@@ -1,0 +1,14 @@
+DNA:           ATGGCCATTGTAATGGGCCGCTGA
+length:        24 bases
+GC content:    54.17 %
+base counts:   {"A": 5, "C": 5, "G": 8, "T": 6}
+complement:    TACCGGTAACATTACCCGGCGACT
+rev. compl.:   TCAGCGGCCCATTACAATGGCCAT
+mRNA:          AUGGCCAUUGUAAUGGGCCGCUGA
+codons:        ["ATG", "GCC", "ATT", "GTA", "ATG", "GGC", "CGC", "TGA"]
+protein:       MAIVMGR*
+until stop:    MAIVMGR
+back to DNA:   ATGGCCATTGTAATGGGCCGCTGA
+same as start? yes
+ACGTTGCA is DNA? yes
+HELLO is DNA? no

@@ -1,0 +1,4 @@
+note Your first Echo program. Lines starting with the word "note" are comments.
+show "Hello, Reno!"
+show "Echo can do math:", 2 + 3 * 4
+show "Powers:", 2 ^ 10

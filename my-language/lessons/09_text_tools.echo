@@ -1,0 +1,23 @@
+# LESSON 9 - WORKING WITH TEXT
+
+let s be "  Echo makes coding feel like English  "
+show trim(s)
+show upper(trim(s))
+show lower(trim(s))
+show title("hello there world")
+show length("hello")
+show reverse("hello")
+show "ab" * 3
+show split("a,b,c", ",")
+show join(["x", "y", "z"], "-")
+show replace("I like Python", "Python", "Echo")
+show starts_with("hello", "he"), ends_with("hello", "lo")
+show find("hello", "ll"), find("hello", "z")      # position, or -1 when missing
+show "hello" contains "ell"
+
+# \n = new line   \t = tab   \" = a quote   \{ = a brace
+show "line one\nline two"
+show "tab\there"
+show "She said \"hi\""
+
+# EXERCISE: ask for a sentence and show it in capitals, then show how many letters it has.

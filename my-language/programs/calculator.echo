@@ -1,0 +1,42 @@
+# A calculator. Type: 12 + 5   or   9 * 3   or   2 ^ 10   -- type the quit word to stop.
+define calculate(a, op, b)
+  when op is "+"
+    give a + b
+  otherwise when op is "-"
+    give a - b
+  otherwise when op is "*"
+    give a * b
+  otherwise when op is "/"
+    when b is 0
+      fail "You cannot divide by zero."
+    end
+    give a / b
+  otherwise when op is "^"
+    give a ^ b
+  end
+  fail "I do not know the sign {op}. Use + - * / ^"
+end
+
+let quit_word be "ciao"      # change this word to whatever you like
+show "ECHO CALCULATOR  (example: 12 + 5, type {quit_word} to stop)"
+let running be yes
+while running
+  ask "calc> " into line
+  let line be trim(line)
+  when lower(line) is quit_word
+    set running to no
+  otherwise when length(line) is 0
+    skip
+  otherwise
+    try
+      let parts be split(line, " ")
+      when length(parts) is not 3
+        fail "Write it as: number sign number   (with spaces)"
+      end
+      show "= {calculate(number(parts[0]), parts[1], number(parts[2]))}"
+    on error as e
+      show "Oops: {e}"
+    end
+  end
+end
+show "Bye!"

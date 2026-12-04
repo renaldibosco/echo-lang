@@ -1,0 +1,15 @@
+Genome: PRACTICE1.1 - PRACTICE jumbo phage piece (made up for learning, not a real genome)
+Length: 7936 bp, 5 genes
+RT gene: 4129..5649 (+ strand), 506 aa
+  catalytic motif YADD at aa 191
+Next gene: 269 aa, hypothetical protein
+Array: 6 copies of ATGTTCAATGCGTA
+Repeat-to-repeat distances: [229, 211, 219, 217, 227] (ART: about 140-270)
+  copy 1 at genome position 2753 ATGTTCAATGCGTA
+  copy 2 at genome position 2982 ATGTTCAAAGCGTA
+  copy 3 at genome position 3193 ATGTTCAATGCGTA
+  copy 4 at genome position 3412 ATGTTCAATGCGTA
+  copy 5 at genome position 3629 ATGTTCAAAGCGTA
+  copy 6 at genome position 3856 ATGTTCAATGCGTA
+Best in shuffled DNA: 2 copies
+RESULT: real repeat array next to an RT - an ART-like system!

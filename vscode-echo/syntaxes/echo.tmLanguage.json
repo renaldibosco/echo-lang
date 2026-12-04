@@ -1,0 +1,57 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Echo",
+  "scopeName": "source.echo",
+  "patterns": [
+    { "include": "#comment-note" },
+    { "include": "#comment-hash" },
+    { "include": "#string" },
+    { "include": "#number" },
+    { "include": "#keyword-control" },
+    { "include": "#keyword-statement" },
+    { "include": "#keyword-operator" },
+    { "include": "#constant" },
+    { "include": "#function-definition" },
+    { "include": "#builtin" },
+    { "include": "#function-call" }
+  ],
+  "repository": {
+    "comment-note": { "name": "comment.line.note.echo", "match": "^\\s*note\\b.*$" },
+    "comment-hash": { "name": "comment.line.number-sign.echo", "match": "#.*$" },
+    "string": {
+      "name": "string.quoted.double.echo",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        { "name": "constant.character.escape.echo", "match": "\\\\." },
+        { "name": "meta.interpolation.echo", "begin": "\\{", "end": "\\}",
+          "beginCaptures": { "0": { "name": "punctuation.section.embedded.begin.echo" } },
+          "endCaptures": { "0": { "name": "punctuation.section.embedded.end.echo" } },
+          "patterns": [ { "include": "$self" } ] }
+      ]
+    },
+    "number": { "name": "constant.numeric.echo", "match": "\\b\\d+(\\.\\d+)?\\b" },
+    "keyword-control": {
+      "name": "keyword.control.echo",
+      "match": "\\b(when|otherwise|repeat|times|while|for|each|from|to|step|in|try|on|error|as|end|give|stop|skip|fail)\\b"
+    },
+    "keyword-statement": {
+      "name": "keyword.other.echo",
+      "match": "\\b(show|let|be|set|ask|into|add|remove|define|use)\\b"
+    },
+    "keyword-operator": {
+      "name": "keyword.operator.word.echo",
+      "match": "\\b(and|or|not|is|more|less|than|at|least|most|contains)\\b"
+    },
+    "constant": { "name": "constant.language.echo", "match": "\\b(yes|no|nothing)\\b" },
+    "function-definition": {
+      "match": "\\b(define)\\s+([A-Za-z_][A-Za-z_0-9]*)",
+      "captures": { "1": { "name": "keyword.other.echo" }, "2": { "name": "entity.name.function.echo" } }
+    },
+    "builtin": {
+      "name": "support.function.builtin.echo",
+      "match": "\\b(text|number|type|length|expect|exit|round|floor|ceil|sqrt|abs|min|max|sum|random|upper|lower|title|trim|split|join|replace|starts_with|ends_with|find|lines|matches|numbers|sort|reverse|unique|first|last|slice|map|filter|reduce|copy|keys|values|has|now|today|clock|sleep|read_file|write_file|append_file|file_exists|list_files|delete_file|to_json|from_json|sha256|sha1|md5|hmac_sha256|file_hash|base64_encode|base64_decode|token|password_strength|port_open|env|dna|rna|protein|is_dna|random_dna|shuffle_dna|complement|reverse_complement|revcomp|transcribe|reverse_transcribe|translate|codons|gc_content|base_counts|melting_temp|protein_weight|hamming|find_motif|find_pattern|enzymes|cut_sites|is_palindrome|region|orfs|align|find_array|array_test|upstream|downstream|next_gene|read_fasta|write_fasta|read_genbank|fetch_genbank)(?=\\()"
+    },
+    "function-call": { "name": "entity.name.function.call.echo", "match": "\\b[A-Za-z_][A-Za-z_0-9]*(?=\\()" }
+  }
+}

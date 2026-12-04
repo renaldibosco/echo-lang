@@ -1,0 +1,12 @@
+# FILE FINGERPRINT - type the name of a file (like  game.echo ) and get its SHA-256.
+# Files are looked up next to this program.
+# A tiny command tool: shows the size and SHA-256 fingerprint of any file.
+ask "File name: " into name
+when file_exists(name)
+  let data be read_file(name)
+  show "Characters: {length(data)}"
+  show "Lines: {length(lines(data))}"
+  show "SHA-256: {file_hash(name)}"
+otherwise
+  show "I cannot find {name}"
+end

@@ -1,0 +1,12 @@
+# LESSON 12 - MODULES (reuse code from another file)
+# use "file.echo"          -> call it with  file.name
+# use "file.echo" as short -> call it with  short.name
+
+use "modules/mathtools.echo"
+show mathtools.square(12)
+show mathtools.average([2, 4, 9])
+
+use "modules/mathtools.echo" as m
+show m.pi_ish
+
+# EXERCISE: open modules/mathtools.echo, add your own function, and use it here.

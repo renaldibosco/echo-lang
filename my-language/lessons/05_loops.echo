@@ -1,0 +1,32 @@
+# LESSON 5 - LOOPS (do something many times)
+
+repeat 3 times
+  show "hip hip hooray"
+end
+
+let n be 1
+while n is at most 3
+  show "while loop round", n
+  set n to n + 1
+end
+
+for each i from 1 to 5
+  show "count", i
+end
+
+for each i from 10 to 0 step -5
+  show "backwards", i
+end
+
+# stop = leave the loop   skip = jump to the next round
+for each i from 1 to 10
+  when i is 3
+    skip
+  end
+  when i is 6
+    stop
+  end
+  show "i is", i
+end
+
+# EXERCISE: show the 7 times table (7, 14, 21 ... 70) with a loop.

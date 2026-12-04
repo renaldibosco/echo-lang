@@ -1,0 +1,6 @@
+# DEMO - a multiplication table
+ask "Which table? " into t
+let n be number(t)
+for each i from 1 to 12
+  show "{n} x {i} = {n * i}"
+end

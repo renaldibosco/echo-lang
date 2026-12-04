@@ -1,0 +1,17 @@
+note Echo ONLY checks ports on your own machine. Try it:
+note   1) in another terminal run:  python -m http.server 8000
+note   2) run this file
+
+let common be {22: "ssh", 80: "http", 443: "https", 3306: "mysql", 8000: "dev server", 8080: "http-alt"}
+for each port, name in common
+  when port_open("127.0.0.1", port)
+    show "port", port, "is OPEN  (" + name + ")"
+  end
+end
+show "scan finished"
+
+try
+  port_open("8.8.8.8", 53)
+on error as e
+  show "refused:", e
+end

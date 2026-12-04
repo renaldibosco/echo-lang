@@ -1,0 +1,22 @@
+14 20 2.5 2 1 512 -4
+no yes no yes yes
+0.3 0.3333333333
+a12 3a
+ [1, 1, 1]
+no yes default 6
+yes no yes yes no
+yes yes yes
+local global
+global!
+1000
+Too many nested function calls.
+5
+[1, [2]]
+two 1
+I do not know "scoree".
+I do not know "scoree".
+I cannot do number + list.
+I cannot compare a text with a number.
+add needs 2 value(s) but got 1.
+length needs 1 value(s) but got 2.
+function function number nothing yes/no text list map

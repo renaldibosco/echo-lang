@@ -1,0 +1,20 @@
+# LESSON 2 - VARIABLES (boxes that remember things)
+# let ... be ...   makes a new box
+# set ... to ...   changes a box that already exists
+
+let name be "Reno"
+let age be 19
+show name, "is", age
+
+set age to age + 1
+show "next year:", age
+
+# Put a box inside text with { }
+show "Hello {name}, you will be {age} soon."
+
+# Kinds of values: number 5, text "hi", yes / no, nothing
+let ready be yes
+let nothing_here be nothing
+show ready, nothing_here
+
+# EXERCISE: make boxes for your city and your favourite number, then show a sentence using both.

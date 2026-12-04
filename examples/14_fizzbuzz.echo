@@ -1,0 +1,11 @@
+for each i from 1 to 15
+  when i % 15 is 0
+    show "FizzBuzz"
+  otherwise when i % 3 is 0
+    show "Fizz"
+  otherwise when i % 5 is 0
+    show "Buzz"
+  otherwise
+    show i
+  end
+end

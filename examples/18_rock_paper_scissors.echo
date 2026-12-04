@@ -1,0 +1,33 @@
+let choices be ["rock", "paper", "scissors"]
+let me be 0
+let computer be 0
+let quit_word be "ciao"      # change this word to whatever you like
+show "ROCK PAPER SCISSORS - first to 3 wins. Type {quit_word} to stop."
+while me is less than 3 and computer is less than 3
+  ask "Your move (rock/paper/scissors): " into move
+  let move be lower(trim(move))
+  when move is quit_word
+    stop
+  end
+  when not (move in choices)
+    show "Type rock, paper or scissors."
+    skip
+  end
+  let pick be choices[random(0, 2)]
+  show "Computer chose {pick}."
+  when move is pick
+    show "Draw."
+  otherwise when (move is "rock" and pick is "scissors") or (move is "paper" and pick is "rock") or (move is "scissors" and pick is "paper")
+    set me to me + 1
+    show "You win this round!"
+  otherwise
+    set computer to computer + 1
+    show "Computer wins this round."
+  end
+  show "Score  you {me} - computer {computer}"
+end
+when me is 3
+  show "YOU WON THE GAME!"
+otherwise when computer is 3
+  show "Computer won the game."
+end

@@ -1,0 +1,25 @@
+let score be 72
+
+when score is at least 90
+  show "Grade A"
+otherwise when score is at least 60
+  show "Grade B"
+otherwise
+  show "Keep practising"
+end
+
+when score is more than 50 and score is less than 100
+  show "Between 50 and 100"
+end
+
+when not (score is 100)
+  show "Not perfect yet"
+end
+
+let city be "Chennai"
+when city is not "Delhi"
+  show "{city} is not Delhi"
+end
+when "enn" in city
+  show "found it"
+end

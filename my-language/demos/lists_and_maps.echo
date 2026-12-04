@@ -1,0 +1,23 @@
+let ports be [22, 80, 443]
+add 8080 to ports
+show ports, length(ports), ports[0], ports[-1]
+remove 80 from ports
+show ports
+set ports[0] to 2222
+show ports
+
+for each index, port in ports
+  show index, "->", port
+end
+
+let user be {name: "Reno", age: 19, skills: ["python", "arduino"]}
+show user.name, user["age"], user.skills[1]
+set user.city to "Tamil Nadu"
+show keys(user)
+show has(user, "city"), "city" in user
+
+for each key, value in user
+  show key, "=", value
+end
+show sort([5, 3, 9, 1]), reverse([1, 2, 3]), unique([1, 1, 2, 2, 3])
+show sum([1, 2, 3, 4]), max(3, 9, 4), min([7, 2, 8])

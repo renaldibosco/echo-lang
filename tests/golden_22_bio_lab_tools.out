@@ -1,0 +1,10 @@
+EcoRI cuts at [3, 38]
+BamHI cuts at [11]
+HindIII cuts at [30]
+NotI cuts at [20]
+XhoI does not cut
+GAATTC palindrome? yes   GAATTA? no
+forward ATGGCTAGCAAGGAGGAA Tm: 51.7 C   GC: 50 %
+reverse TTAGGATCCTCAGTTGTA Tm: 45 C   GC: 38.89 %
+TTAG near-matches at: [17, 29]
+bases 3 to 8: GAATTC

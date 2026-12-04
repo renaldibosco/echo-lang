@@ -1,0 +1,19 @@
+note Echo Bio 2: find genes (open reading frames) and look at their proteins
+let piece be "CCGTATGAAAGCTTATCGGGCTGAAATACGCGTTGACGATTAGCCTTACGCGCTTGGCCATTTTAACCC"
+let found be orfs(piece, 10)        # genes of at least 10 amino acids, both strands
+show "genes found:", length(found)
+for each g in found
+  show "  {g.strand} strand, {g.start}..{g.end}, {g.length} aa:", g.protein
+end
+
+note A reverse transcriptase is recognised by its YxDD motif (Y, any, D, D)
+let rt_piece be protein("MKLVYADDLRSGAFYVDDE")
+for each hit in find_pattern(rt_piece, "[YF].DD")
+  show "YxDD-type motif", hit.match, "at amino acid", hit.position
+end
+show "weight:", protein_weight(rt_piece), "Da  =", round(protein_weight(rt_piece) / 1000, 1), "kDa"
+
+note Every reading frame of the same DNA gives a different protein
+for each frame from 1 to 3
+  show "frame", frame, translate(slice(piece, 0, 30), frame)
+end

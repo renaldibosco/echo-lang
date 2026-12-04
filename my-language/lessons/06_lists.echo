@@ -1,0 +1,33 @@
+# LESSON 6 - LISTS (many things in one box)
+# Positions start at 0.  -1 means the last one.
+
+let fruits be ["apple", "mango", "banana"]
+show fruits
+show fruits[0], fruits[-1]
+show "how many:", length(fruits)
+
+add "grape" to fruits
+remove "mango" from fruits
+show fruits
+
+set fruits[0] to "APPLE"
+show fruits
+
+for each f in fruits
+  show "I like", f
+end
+for each i, f in fruits
+  show i, f
+end
+
+let marks be [55, 90, 72, 31]
+show "total", sum(marks), "biggest", max(marks), "smallest", min(marks)
+show "sorted", sort(marks)
+show "reversed", reverse(marks)
+show "first three", slice(marks, 0, 3)
+define is_even(x)
+  give x % 2 is 0
+end
+show "even marks", filter(is_even, marks)
+
+# EXERCISE: make a list of 5 numbers and show their average (sum / length).

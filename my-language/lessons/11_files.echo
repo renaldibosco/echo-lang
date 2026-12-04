@@ -1,0 +1,24 @@
+# LESSON 11 - FILES AND DATA
+# Files are saved next to this lesson file.
+
+write_file("lesson_notes.txt", "first line\n")
+append_file("lesson_notes.txt", "second line\n")
+show read_file("lesson_notes.txt")
+show file_exists("lesson_notes.txt"), file_exists("nothing_here.txt")
+
+for each line in lines(read_file("lesson_notes.txt"))
+  show "LINE:", line
+end
+
+# JSON = a text format for lists and maps, used everywhere
+let data be {name: "Echo", version: 1, tags: ["fast", "easy"]}
+write_file("lesson_data.json", to_json(data, yes))
+let back be from_json(read_file("lesson_data.json"))
+show back.name, back.tags[0]
+
+# tidy up the practice files
+delete_file("lesson_notes.txt")
+delete_file("lesson_data.json")
+show "files removed:", not file_exists("lesson_notes.txt")
+
+# EXERCISE: save a list of your 3 favourite songs to a file and read it back.

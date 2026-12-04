@@ -1,0 +1,24 @@
+# DEMO - all prime numbers up to 50
+define is_prime(n)
+  when n is less than 2
+    give no
+  end
+  for each d from 2 to n - 1
+    when d * d is more than n
+      stop
+    end
+    when n % d is 0
+      give no
+    end
+  end
+  give yes
+end
+
+let found be []
+for each n from 1 to 50
+  when is_prime(n)
+    add n to found
+  end
+end
+show "Primes up to 50:", found
+show "There are", length(found), "of them."

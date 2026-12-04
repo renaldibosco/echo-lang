@@ -1,0 +1,45 @@
+# TO-DO LIST - saved in todo.json next to this file, so it is still there next time
+let tasks be []
+when file_exists("todo.json")
+  set tasks to from_json(read_file("todo.json"))
+end
+
+define save()
+  write_file("todo.json", to_json(tasks))
+end
+
+show "TO-DO LIST     commands: add / list / done / ciao"
+let running be yes
+while running
+  ask "todo> " into command
+  let command be lower(trim(command))
+  when command is "ciao"
+    set running to no
+  otherwise when command is "add"
+    ask "  new task: " into task
+    add task to tasks
+    save()
+    show "  added."
+  otherwise when command is "list"
+    when length(tasks) is 0
+      show "  nothing to do - enjoy!"
+    end
+    for each i, task in tasks
+      show "  {i + 1}. {task}"
+    end
+  otherwise when command is "done"
+    ask "  number finished: " into which
+    try
+      let which be number(which)
+      let finished be tasks[which - 1]
+      remove finished from tasks
+      save()
+      show "  finished:", finished
+    on error
+      show "  that number is not on the list."
+    end
+  otherwise
+    show "  I only know: add, list, done, ciao"
+  end
+end
+show "Saved. Bye!"

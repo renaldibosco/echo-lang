@@ -1,0 +1,30 @@
+# LESSON 4 - DECISIONS
+# when ... otherwise when ... otherwise ... end
+# Words for comparing: is, is not, is more than, is less than, is at least, is at most
+# Join conditions with: and  or  not
+
+let score be 72
+
+when score is at least 90
+  show "Grade A"
+otherwise when score is at least 60
+  show "Grade B"
+otherwise
+  show "Keep going!"
+end
+
+let age be 19
+when age is at least 18 and age is less than 60
+  show "adult"
+end
+
+let word be "Echo"
+when word contains "ch"
+  show "found ch inside", word
+end
+
+when not (score is 100)
+  show "not perfect yet"
+end
+
+# EXERCISE: change score to 95, then to 30, and watch the answer change.

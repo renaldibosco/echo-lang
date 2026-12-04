@@ -1,0 +1,21 @@
+# QUIZ GAME - add your own questions to the list!
+let questions be [
+  {q: "What is 7 * 8?", a: "56"},
+  {q: "Capital of France?", a: "paris"},
+  {q: "How many days in a week?", a: "7"},
+  {q: "What does www stand for?", a: "world wide web"}
+]
+let score be 0
+for each i, item in questions
+  ask "Q{i + 1}: {item.q}  " into answer
+  when lower(trim(answer)) is item.a
+    show "  Correct!"
+    set score to score + 1
+  otherwise
+    show "  Not quite. The answer is", item.a
+  end
+end
+show "You got {score} out of {length(questions)}."
+when score is length(questions)
+  show "PERFECT!"
+end

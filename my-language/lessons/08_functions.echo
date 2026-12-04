@@ -1,0 +1,32 @@
+# LESSON 8 - FUNCTIONS (your own commands)
+# define name(inputs) ... give result ... end
+
+define square(x)
+  give x * x
+end
+show square(9)
+
+define greet(name, greeting: "Hello")      # greeting is optional
+  give greeting + ", " + name + "!"
+end
+show greet("Reno")
+show greet("Reno", "Welcome")
+
+define is_even(n)
+  give n % 2 is 0
+end
+show is_even(10), is_even(7)
+
+# A function can call itself (recursion)
+define factorial(n)
+  when n is at most 1
+    give 1
+  end
+  give n * factorial(n - 1)
+end
+show "10! =", factorial(10)
+
+# Functions are values: hand them to map(function, list), filter(function, list)
+show map(square, [1, 2, 3])
+
+# EXERCISE: write  define area(width, height)  and show area(4, 5).

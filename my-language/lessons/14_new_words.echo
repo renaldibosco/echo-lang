@@ -1,0 +1,43 @@
+# LESSON 14 - new words in Echo 0.3: increase, decrease, repeat until, unless, blueprint
+
+# --- increase / decrease ---
+let cycles be 0
+increase cycles by 5
+decrease cycles
+show "PCR cycles:", cycles          # 4
+
+# --- repeat until ---
+let copies be 1
+let round be 0
+repeat until copies is more than 1000
+  set copies to copies * 2
+  increase round
+end
+show "After {round} PCR rounds there are {copies} copies"
+
+# --- unless (the opposite of when) ---
+let gc be 48
+unless gc is more than 60
+  show "GC content is fine for a primer"
+otherwise
+  show "GC is too high"
+end
+
+# --- blueprint: make your own type of thing ---
+blueprint Primer(name, sequence)
+  define tm()
+    give melting_temp(me.sequence)
+  end
+  define report()
+    give "{me.name}: {length(me.sequence)} bases, Tm {me.tm()} C, GC {gc_content(me.sequence)}%"
+  end
+end
+
+let fwd be Primer("Fwd-1", "ATGCGTACGTTAGCCGAT")
+let rev be Primer("Rev-1", "TTAGCATCGGATCCAAGT")
+for each p in [fwd, rev]
+  show p.report()
+end
+
+# EXERCISE: add a function good() to Primer that gives yes when
+# the Tm is between 50 and 65, and no otherwise. Then show fwd.good()

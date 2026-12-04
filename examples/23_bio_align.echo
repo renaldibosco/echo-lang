@@ -1,0 +1,16 @@
+note Echo Bio 4: compare sequences
+let normal be "ATGGTGCACCTGACTCCTGAGGAGAAG"
+let sickle be "ATGGTGCACCTGACTCCTGTGGAGAAG"
+show "differences:", hamming(normal, sickle)
+let a be align(normal, sickle)
+show a.top
+show a.middle
+show a.bottom
+show "identity:", a.identity, "%   score:", a.score
+show "protein change:", translate(normal), "->", translate(sickle)
+
+note Alignment also handles insertions and deletions (gaps)
+let b be align("GATTACAGATTACA", "GATTACATTACA")
+show b.top
+show b.middle
+show b.bottom
