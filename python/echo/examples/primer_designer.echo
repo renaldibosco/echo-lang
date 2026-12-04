@@ -1,0 +1,47 @@
+# PRIMER DESIGNER
+# Paste a DNA template and Echo designs the best PCR primer pair for it:
+# forward + reverse primer, Tm, GC%, product size, where they bind, and a PCR program.
+
+say "PRIMER DESIGNER  (Echo)"
+say "Paste your DNA template (FASTA or plain bases) and press Enter."
+say "Press Enter on an empty line to use the GFP practice gene."
+ask "template> " into typed
+
+set template to typed
+if length(typed) < 60 then
+    say "Using the GFP practice gene."
+    set template to "ATGGCTAGCAAAGGAGAAGAACTTTTCACTGGAGTTGTCCCAATTCTTGTTGAATTAGATGGTGATGTTAATGGGCACAAATTTTCTGTCAGTGGAGAGGGTGAAGGTGATGCAACATACGGAAAACTTACCCTTAAATTTATTTGCACTACTGGAAAACTACCTGTTCCATGGCCAACACTTGTCACTACTTTCTCTTATGGTGTTCAATGCTTTTCAAGATACCCAGATCATATGAAACAGCATGACTTTTTCAAGAGTGCCATGCCCGAAGGTTATGTACAGGAAAGAACTATATTTTTCAAAGATGACGGGAACTACAAGACACGTGCTGAAGTCAAGTTTGAAGGTGATACCCTTGTTAATAGAATCGAGTTAAAAGGTATTGATTTTAAAGAAGATGGAAACATTCTTGGACACAAATTGGAATACAACTATAACTCACACAATGTATACATCATGGCAGACAAACAAAAGAATGGAATCAAAGTTAACTTCAAAATTAGACACAACATTGAAGATGGAAGCGTTCAACTAGCAGACCATTATCAACAAAATACTCCAATTGGCGATGGCCCTGTCCTTTTACCAGACAACCATTACCTGTCCACACAATCTGCCCTTTCGAAAGATCCCAACGAAAAGAGAGACCACATGGTCCTTCTTGAGTTTGTAACAGCTGCTGGGATTACACATGGCATGGATGAACTATACAAATAA"
+end
+set template to bio.dna(template)
+say "Template: {length(template)} bp, GC {bio.gc(template)}%"
+
+set lo to 100
+set hi to 1000
+if length(template) < 1000 then
+    set hi to length(template)
+end
+if length(template) < 200 then
+    set lo to 60
+end
+
+set pair to bio.design_primers(template, product_min: lo, product_max: hi)
+
+say ""
+say "FORWARD  5'-{pair.forward}-3'"
+say "         {length(pair.forward)} nt | GC {pair.gc_forward}% | Tm {pair.tm_forward} °C | binds at base {pair.forward_start}"
+say "REVERSE  5'-{pair.reverse}-3'"
+say "         {length(pair.reverse)} nt | GC {pair.gc_reverse}% | Tm {pair.tm_reverse} °C | ends at base {pair.reverse_end}"
+say "PRODUCT  {pair.product} bp  (from base {pair.forward_start} to {pair.reverse_end})"
+say ""
+if length(pair.problems) == 0 then
+    say "Both primers pass every check (length, GC, Tm, 3' clamp, runs, hairpin, dimer)."
+else
+    say "Watch out:"
+    for each p in pair.problems
+        say "  -", p
+    end
+end
+
+say ""
+say "PCR PROGRAM (Taq)"
+say bio.pcr_program(pair.forward, pair.reverse, pair.product)
