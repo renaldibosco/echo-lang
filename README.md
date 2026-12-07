@@ -1,5 +1,10 @@
 # Echo
 
+![language](https://img.shields.io/badge/language-Python-3776AB?style=flat-square&logo=python) ![runs on](https://img.shields.io/badge/runs_on-PC_·_Android-3DDC84?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-green?style=flat-square)
+
+**[⬇ Latest release](https://github.com/renaldibosco/echo-lang/releases/latest)** · Android APK on the [`apk` branch](https://github.com/renaldibosco/echo-lang/tree/apk)
+
+
 **An English-like programming language for biology** — with logic gates, cyber-security tools, statistics,
 machine learning and AI built in. Write it on your laptop or phone, check it, format it, and convert it to
 Java or Python.
@@ -80,3 +85,8 @@ Install the APK from the `apk` branch or Releases. Every push to `main` runs the
 - Tm matches Biopython `Tm_NN` exactly on 802 primers from GFP; protein mass and pI match `ProtParam`
 - Converted Java and Python print exactly the same output as Echo for the examples
 - The bytecode VM and the tree-walking interpreter give the same output and errors on every example and test
+
+---
+
+**Author:** Paul Renaldi · B.Sc. Biotechnology, Arignar Anna College (Arts & Science), Krishnagiri · [GitHub](https://github.com/renaldibosco)  
+**License:** MIT, see [LICENSE](LICENSE).
